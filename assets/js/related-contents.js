@@ -51,7 +51,9 @@
         card.rel = "noopener noreferrer";
 
         const preview = document.createElement("div");
-        preview.className = image ? "media-preview" : "media-preview play";
+        preview.className = "media-preview";
+        if (youtube) preview.classList.add("youtube");
+        else if (video) preview.classList.add("play");
         const media = document.createElement(video ? "video" : "img");
         if (video) {
             media.muted = true;

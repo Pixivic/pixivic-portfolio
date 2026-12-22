@@ -243,6 +243,17 @@ h1 {
     object-fit: cover;
 }
 
+.media-preview.youtube::after {
+    content: "";
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    width: 34px;
+    aspect-ratio: 10 / 7;
+    background: url("../images/youtube-logo.svg") center / contain no-repeat;
+    pointer-events: none;
+}
+
 .media-preview.play::after {
     content: "";
     position: absolute;
