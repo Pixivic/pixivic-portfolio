@@ -197,20 +197,27 @@ h1 {
 
 .media-card {
     width: calc((100% - 72px) / 4);
-    background: #261508;
+    display: flex;
+    flex-direction: column;
+    /* Nine 16px sprite cells per corner, rendered at 4px per cell. */
+    border: solid transparent;
+    border-width: 32px 20px 28px;
+    border-image: url("../images/category-container.png") 144 fill / 36px stretch;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.48));
     color: #fff4a8;
-    border: 3px solid #d8b82f;
-    box-shadow: 0 0 0 3px #180d07, 0 7px 0 #100a07, 0 14px 18px var(--shadow);
     text-decoration: none;
     font: 700 22px/1.08 "Pixel Operator", monospace;
+    text-align: center;
+    text-shadow: 2px 2px 0 rgba(47, 22, 8, 0.75);
     overflow-wrap: anywhere;
+    transition: transform 170ms ease, filter 170ms ease;
 }
 
 .media-card:hover,
 .media-card:focus-visible {
-    color: white;
-    border-color: #fff4a8;
-    background: #48270f;
+    transform: translateY(-6px);
+    filter: drop-shadow(0 20px 16px rgba(0, 0, 0, 0.62));
 }
 
 .media-card:focus-visible {
@@ -220,9 +227,11 @@ h1 {
 
 .media-preview {
     position: relative;
+    width: 100%;
+    flex: none;
     aspect-ratio: 16 / 9;
     background: #0a1024;
-    border-bottom: 2px solid #946520;
+    image-rendering: auto;
 }
 
 .media-preview img,
@@ -254,8 +263,10 @@ h1 {
 }
 
 .media-title {
-    display: block;
-    padding: 12px 14px 15px;
+    display: grid;
+    place-items: center;
+    flex: 1;
+    padding-top: 12px;
 }
 
 @media (max-width: 980px) {
