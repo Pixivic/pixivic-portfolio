@@ -1,25 +1,4 @@
 (function () {
-    const menuButton = document.querySelector(".mobile-menu-button");
-    const navLinks = document.querySelector(".nav-links");
-
-    if (menuButton && navLinks) {
-        menuButton.addEventListener("click", () => {
-            const isOpen = navLinks.classList.toggle("open");
-            menuButton.setAttribute("aria-expanded", String(isOpen));
-            menuButton.textContent = isOpen ? "✕" : "☰";
-            menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
-        });
-
-        navLinks.querySelectorAll("a").forEach((link) => {
-            link.addEventListener("click", () => {
-                navLinks.classList.remove("open");
-                menuButton.setAttribute("aria-expanded", "false");
-                menuButton.textContent = "☰";
-                menuButton.setAttribute("aria-label", "Open navigation");
-            });
-        });
-    }
-
     const bossLightbox = document.querySelector("#boss-lightbox");
     const bossLightboxImage = document.querySelector("#boss-lightbox-image");
     let bossTrigger = null;
